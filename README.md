@@ -7,9 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://typescriptlang.org)
 [![CI](https://github.com/bryankwandou/solgig/actions/workflows/ci.yml/badge.svg)](https://github.com/bryankwandou/solgig/actions)
 
-**Live:**
-- Mainnet (real SOL): https://solgig-mainnet.vercel.app
-- Devnet (demo, fake SOL): https://solgig.vercel.app
+**Live on Solana mainnet (real SOL):** https://solgig.vercel.app
 
 ---
 
@@ -22,16 +20,15 @@ Two payment paths are supported:
 - **Direct payment** (digital products): buyer sends SOL straight to the seller's wallet plus a fee to the platform treasury, in one transaction. The server verifies the on-chain transaction (signer, amounts, balance deltas) before releasing the file.
 - **Escrow payment** (services): buyer sends SOL to a platform-controlled escrow wallet. Funds sit there until the buyer confirms the work is done, at which point the server releases the payout (minus fee) to the seller in a new signed transaction.
 
-## Why it's split into two deployments
+## Mainnet and devnet are kept apart
 
-Solana has two meaningfully different environments: **devnet** (free test SOL, for demos) and **mainnet-beta** (real money). Mixing them under one deployment risks a demo transaction touching a real wallet, or — worse — a misconfigured env var pointing a live payment at the wrong network. So SolGig ships as two entirely separate repos, Vercel projects, databases, and wallet keypairs:
+Solana has two meaningfully different environments: **mainnet-beta** (real money) and **devnet** (test SOL). Mixing them under one deployment risks a test transaction touching a real wallet, or — worse — a misconfigured env var pointing a live payment at the wrong network. So the live mainnet app and the devnet test copy are built from the same code but run as separate Vercel projects, with separate databases and wallet keypairs:
 
-| | Devnet (demo) | Mainnet (real) |
+| | Mainnet (live) | Devnet (test copy) |
 |---|---|---|
-| Repo | `bryankwandou/solgig` | `bryankwandou/solgig-mainnet` |
-| Deployment | solgig.vercel.app | solgig-mainnet.vercel.app |
-| Database | Neon `neondb` (seeded with demo data) | Neon `solgig_mainnet` (empty, real users only) |
-| Escrow / treasury wallets | Devnet-only keypairs, funded with faucet SOL | Independent mainnet keypairs |
+| Deployment | solgig.vercel.app | solgigdevnet.vercel.app |
+| Database | Neon `solgig_mainnet` (real users only) | Neon `neondb` (seeded with demo data) |
+| Escrow / treasury wallets | Independent mainnet keypairs | Devnet-only keypairs |
 
 A boot-time guard (`src/lib/db.ts`) refuses to start the app at all if `NEXT_PUBLIC_SOLANA_NETWORK` and `DATABASE_URL` don't agree on which environment they're in — so a copy-pasted env var can't silently cross-wire demo and real money.
 
