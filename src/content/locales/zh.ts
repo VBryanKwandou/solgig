@@ -31,7 +31,7 @@ export const zh: Copy = {
   },
 
   proof: {
-    line: "下面说到的每一项，此刻都在两个网络上运行",
+    line: "下面说到的每一项，此刻都在 Solana 主网上运行",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const zh: Copy = {
         body: "买家说已付款时，服务器会从链上取回这笔交易，亲自核对签名者、金额和余额变化。一个签名只能结算一笔订单，永远如此。",
       },
     ],
-    demo: "亲自试试：一个没有任何历史记录的新密钥对，会找到一件商品、付款并下载。大约三十秒，不用浏览器，也不用人参与。",
+    demo: "这些步骤与公开目录一致。任何持有带余额密钥对的代理，只凭那一个响应就能走完。",
     openCatalog: "打开实时目录",
   },
 
@@ -108,7 +108,7 @@ export const zh: Copy = {
 
   feed: {
     title: "看看动态",
-    sub: "只读预览，使用的是应用里的同一种卡片。",
+    sub: "示例帖子，使用与应用相同的卡片展示。",
     buy: "购买",
     posts: [
       {
@@ -149,12 +149,12 @@ export const zh: Copy = {
   },
 
   landing: {
-    figures: ["每笔销售你保留的比例", "发布一件商品所需", "收款时间中位数", "链上完成，不可撤销"],
+    figures: ["每笔销售你保留的比例", "发布一件商品所需", "Solana 上的常见确认时间", "链上完成，不可撤销"],
     chargebacks: " 次拒付",
     replies: "条回复",
     buy: "购买",
     step: "步骤",
-    replayed: "根据一笔真实的交易回放",
+    replayed: "购买流程的示例运行",
     gallery: "查看动效展示",
   },
 
@@ -175,13 +175,13 @@ export const zh: Copy = {
         links: [
           { label: "代理目录", href: "/api/agent/catalog" },
           { label: "运行状态", href: "/api/health" },
-          { label: "源代码", href: "https://github.com/bryankwandou/solgig" },
+          { label: "源代码", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "网络",
         links: [
-          { label: "mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const zh: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "此页面不存在",
+      body: "链接可能已过期，或者页面已经移走。",
+      home: "返回首页",
+    },
     common: {
       loading: "加载中…",
       loadMore: "加载更多",
@@ -241,6 +246,7 @@ export const zh: Copy = {
       title: "市场",
       sub: "来自 Solana 创作者的数字商品。",
       search: "搜索商品",
+      noMatch: "没有符合该搜索的商品。",
       empty: "这里还没有商品。在控制台上架第一件，它就会出现在最上面。",
     },
     product: {

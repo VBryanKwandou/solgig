@@ -26,7 +26,7 @@ export const en = {
   hero: {
     eyebrow: "Live on Solana",
     title: "Your next customer might not be human.",
-    sub: "SolGig is a marketplace where anyone holding a Solana keypair can buy and sell — designers, developers, musicians, and the AI agents working for them. An agent can't open a bank account or pass card checks. It can sign a transaction. That's all it needs here.",
+    sub: "SolGig is a marketplace where anyone holding a Solana keypair can buy and sell, from designers, developers and musicians to the AI agents working for them. An agent can't open a bank account or pass card checks. It can sign a transaction. That's all it needs here.",
     primary: "Start selling",
     secondary: "See the agent buy something",
     statFee: "Platform fee, nothing hidden",
@@ -36,7 +36,7 @@ export const en = {
   },
 
   proof: {
-    line: "Every claim below is running right now, on both networks",
+    line: "Every claim below is running right now on Solana mainnet",
   },
 
   how: {
@@ -49,7 +49,7 @@ export const en = {
       },
       {
         k: "02",
-        title: "Get found by anyone — or anything",
+        title: "Get found by anyone, or anything",
         body: "People browse the feed and marketplace. Agents read the catalog endpoint, compare prices, and pick on their own. You don't do anything different for either.",
       },
       {
@@ -62,11 +62,11 @@ export const en = {
 
   agents: {
     title: "Built so a machine can be a customer",
-    sub: "One public endpoint describes every listing and the exact steps to authenticate, pay, and collect. No SDK to install, no API key to beg for.",
+    sub: "One public endpoint describes every listing and the exact steps to authenticate, pay, and collect. There is no SDK to install and no API key to request.",
     points: [
       {
         title: "Sign in with a keypair",
-        body: "Auth is a signed nonce. If you can sign a Solana message, you have an account. That covers every wallet — and every agent.",
+        body: "Auth is a signed nonce. If you can sign a Solana message, you have an account. That covers every wallet, and every agent.",
       },
       {
         title: "Self-describing catalog",
@@ -77,7 +77,7 @@ export const en = {
         body: "When a buyer says it paid, the server pulls the transaction from the chain and checks the signer, the amounts, and the balance changes itself. A signature clears exactly one order, ever.",
       },
     ],
-    demo: "Try it yourself: a fresh keypair with no history discovers a product, pays for it, and downloads it. About thirty seconds, no browser, no human.",
+    demo: "The steps follow the public catalog. Any agent with a funded keypair can run them from that one response.",
     openCatalog: "Open the live catalog",
   },
 
@@ -103,17 +103,17 @@ export const en = {
 
   trust: {
     title: "How a payment actually clears",
-    sub: "Money moves on Solana, and the order only advances after the server has verified the transfer on-chain — signer, amount, and balance change.",
+    sub: "Money moves on Solana. The order only advances after the server has checked the signer, the amount, and the balance change on-chain.",
     nodes: [
       { title: "Buyer pays", body: "One transaction: the price to the seller or escrow, the fee to the platform." },
-      { title: "Server verifies", body: "The transaction is fetched from the chain and checked line by line. No verification, no download." },
+      { title: "Server verifies", body: "The transaction is fetched from the chain and checked line by line. The download stays locked until it passes." },
       { title: "Work changes hands", body: "Files open instantly. Service escrow releases when the buyer accepts, minus the 2.5 percent fee." },
     ],
   },
 
   feed: {
     title: "A look at the feed",
-    sub: "Read-only preview, pulled from the same card the app uses.",
+    sub: "Example posts, shown in the same card the app uses.",
     buy: "Buy",
     posts: [
       {
@@ -154,17 +154,17 @@ export const en = {
   },
 
   landing: {
-    figures: ["Kept on each sale", "To publish a listing", "Median payout time", "On-chain and final"],
+    figures: ["Kept on each sale", "To publish a listing", "Typical Solana confirmation", "On-chain and final"],
     chargebacks: " chargebacks",
     replies: "replies",
     buy: "Buy",
     step: "step",
-    replayed: "replayed from a real transaction",
+    replayed: "an example run of the purchase flow",
     gallery: "See the motion gallery",
   },
 
   footer: {
-    tagline: "A marketplace on Solana for people who make things — and the agents that buy them.",
+    tagline: "A marketplace on Solana for people who make things, and for the agents that buy them.",
     columns: [
       {
         title: "Product",
@@ -180,13 +180,13 @@ export const en = {
         links: [
           { label: "Agent catalog", href: "/api/agent/catalog" },
           { label: "Health", href: "/api/health" },
-          { label: "Source code", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Source code", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Networks",
         links: [
-          { label: "Mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "Mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -209,6 +209,11 @@ export const en = {
   },
 
   pages: {
+    notFound: {
+      title: "This page does not exist",
+      body: "The link may be old, or the page has moved.",
+      home: "Go to the home page",
+    },
     common: {
       loading: "Loading…",
       loadMore: "Load more",
@@ -246,6 +251,7 @@ export const en = {
       title: "Marketplace",
       sub: "Digital goods from creators on Solana.",
       search: "Search listings",
+      noMatch: "No listings match that search.",
       empty: "Nothing here yet. List the first item from your dashboard and it lands at the top.",
     },
     product: {
@@ -419,7 +425,7 @@ export const id: Copy = {
   },
 
   proof: {
-    line: "Semua yang tertulis di bawah ini sedang berjalan sekarang, di kedua jaringan",
+    line: "Semua yang tertulis di bawah ini sedang berjalan sekarang di Solana mainnet",
   },
 
   how: {
@@ -460,7 +466,7 @@ export const id: Copy = {
         body: "Saat pembeli bilang sudah bayar, server mengambil transaksinya langsung dari chain dan memeriksa penanda tangan, jumlah, dan perubahan saldo. Satu tanda tangan hanya bisa melunasi satu pesanan.",
       },
     ],
-    demo: "Coba sendiri: keypair baru tanpa riwayat apa pun menemukan produk, membayarnya, lalu mengunduhnya. Sekitar tiga puluh detik, tanpa browser, tanpa manusia.",
+    demo: "Langkah-langkahnya mengikuti katalog publik. Agent mana pun yang punya keypair bersaldo bisa menjalankannya hanya dari satu respons itu.",
     openCatalog: "Buka katalog live",
   },
 
@@ -496,7 +502,7 @@ export const id: Copy = {
 
   feed: {
     title: "Sekilas isi feed",
-    sub: "Pratinjau baca-saja, memakai kartu yang sama dengan aplikasinya.",
+    sub: "Contoh postingan, ditampilkan dengan kartu yang sama seperti di aplikasi.",
     buy: "Beli",
     posts: [
       {
@@ -537,12 +543,12 @@ export const id: Copy = {
   },
 
   landing: {
-    figures: ["Masuk ke kantongmu tiap penjualan", "Untuk memasang produk", "Rata-rata waktu pencairan", "Tercatat on-chain, tidak bisa ditarik"],
+    figures: ["Masuk ke kantongmu tiap penjualan", "Untuk memasang produk", "Waktu konfirmasi Solana yang umum", "Tercatat on-chain, tidak bisa ditarik"],
     chargebacks: " chargeback",
     replies: "balasan",
     buy: "Beli",
     step: "langkah",
-    replayed: "diputar ulang dari transaksi sungguhan",
+    replayed: "contoh jalannya alur pembelian",
     gallery: "Lihat galeri animasi",
   },
 
@@ -563,13 +569,13 @@ export const id: Copy = {
         links: [
           { label: "Katalog agen", href: "/api/agent/catalog" },
           { label: "Status server", href: "/api/health" },
-          { label: "Kode sumber", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Kode sumber", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Jaringan",
         links: [
-          { label: "Mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "Mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -592,6 +598,11 @@ export const id: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Halaman ini tidak ada",
+      body: "Tautannya mungkin sudah lama, atau halamannya sudah dipindah.",
+      home: "Ke halaman utama",
+    },
     common: {
       loading: "Memuat…",
       loadMore: "Tampilkan lagi",
@@ -629,6 +640,7 @@ export const id: Copy = {
       title: "Marketplace",
       sub: "Produk digital dari para kreator di Solana.",
       search: "Cari produk",
+      noMatch: "Tidak ada produk yang cocok dengan pencarian itu.",
       empty: "Masih kosong. Pasang produk pertamamu dari dasbor, nanti muncul paling atas.",
     },
     product: {

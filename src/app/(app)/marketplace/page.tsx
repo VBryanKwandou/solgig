@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Stagger, StaggerItem, HoverTilt } from "@/components/motion";
-import { formatSol, shortAddress } from "@/lib/utils";
+import { formatSol, getJson, shortAddress } from "@/lib/utils";
 import { useCopy } from "@/lib/i18n";
+import { EmptyState } from "@/components/app/EmptyState";
 
 type Product = {
   id: string;
@@ -24,20 +25,37 @@ type Product = {
 };
 
 export default function MarketplacePage() {
-  const t = useCopy().pages;
+  const copy = useCopy();
+  const t = copy.pages;
   const [items, setItems] = useState<Product[]>([]);
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => {
+    // `live` drops answers to an older query that arrive after a newer one.
+    let live = true;
+    const timer = setTimeout(() => {
       setLoading(true);
-      fetch(`/api/products?q=${encodeURIComponent(q)}`)
-        .then((r) => r.json())
-        .then((d) => setItems(d.items ?? []))
-        .finally(() => setLoading(false));
+      getJson<{ items?: Product[] }>(`/api/products?q=${encodeURIComponent(q)}`)
+        .then((d) => {
+          if (!live) return;
+          setItems(d.items ?? []);
+          setFailed(false);
+        })
+        .catch(() => {
+          if (!live) return;
+          setItems([]);
+          setFailed(true);
+        })
+        .finally(() => {
+          if (live) setLoading(false);
+        });
     }, 250);
-    return () => clearTimeout(t);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
   }, [q]);
 
   return (
@@ -59,11 +77,20 @@ export default function MarketplacePage() {
       </div>
 
       {loading && <p className="mt-8 text-sm text-[var(--text-mut)]">{t.common.loading}</p>}
-      {!loading && items.length === 0 && (
-        <p className="mt-8 text-sm text-[var(--text-mut)]">
-          {t.market.empty}
-        </p>
-      )}
+      {!loading && failed && <EmptyState icon="alert" message={t.common.offline} />}
+      {!loading && !failed && items.length === 0 &&
+        (q.trim() ? (
+          <EmptyState icon="search" message={t.market.noMatch} />
+        ) : (
+          <EmptyState
+            icon="bag"
+            message={t.market.empty}
+            actions={[
+              { href: "/dashboard/new", label: copy.hero.primary, primary: true },
+              { href: "/api/agent/catalog", label: copy.finalCta.secondary },
+            ]}
+          />
+        ))}
 
       <Stagger key={items.length} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (

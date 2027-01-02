@@ -243,9 +243,8 @@ function AgentTerminal() {
           </Reveal>
         ))}
         <Reveal delay={7.4} dir="up">
-          <div className="mt-2 flex items-center gap-2 text-xs" style={{ color: "var(--brand-mint)" }}>
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: "var(--brand-mint)" }} />
-            {copy.landing.replayed}
+          <div className="mt-2 text-xs" style={{ color: "oklch(0.72 0.01 280)" }}>
+            # {copy.landing.replayed}
           </div>
         </Reveal>
       </div>
@@ -370,10 +369,10 @@ export function FinalCta() {
               {copy.finalCta.primary}
             </Link>
             <a
-              href="/dev/animations"
+              href="/api/agent/catalog"
               className="rounded-full border px-6 py-3 text-sm font-medium transition-colors hover:bg-[var(--surface)]"
             >
-              {copy.landing.gallery}
+              {copy.finalCta.secondary}
             </a>
           </div>
         </Reveal>

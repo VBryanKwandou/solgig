@@ -31,7 +31,7 @@ export const fr: Copy = {
   },
 
   proof: {
-    line: "Tout ce qui est décrit ci-dessous fonctionne en ce moment, sur les deux réseaux",
+    line: "Tout ce qui est décrit ci-dessous fonctionne en ce moment sur le mainnet de Solana",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const fr: Copy = {
         body: "Quand un acheteur affirme avoir payé, le serveur récupère la transaction sur la blockchain et vérifie lui-même le signataire, les montants et les variations de solde. Une signature ne valide qu'une seule commande, une seule fois.",
       },
     ],
-    demo: "Essaie toi-même : une paire de clés toute neuve, sans historique, trouve un produit, le paie et le télécharge. Une trentaine de secondes, sans navigateur, sans humain.",
+    demo: "Les étapes suivent le catalogue public. Tout agent disposant d'une paire de clés approvisionnée peut les suivre à partir de cette seule réponse.",
     openCatalog: "Ouvrir le catalogue en direct",
   },
 
@@ -108,7 +108,7 @@ export const fr: Copy = {
 
   feed: {
     title: "Un aperçu du fil",
-    sub: "Aperçu en lecture seule, avec la même carte que dans l'app.",
+    sub: "Exemples de publications, affichés avec la même carte que dans l'app.",
     buy: "Acheter",
     posts: [
       {
@@ -149,12 +149,12 @@ export const fr: Copy = {
   },
 
   landing: {
-    figures: ["Conservé sur chaque vente", "Pour publier une annonce", "Délai médian de versement", "On-chain et définitif"],
+    figures: ["Conservé sur chaque vente", "Pour publier une annonce", "Confirmation habituelle sur Solana", "On-chain et définitif"],
     chargebacks: " rétrofacturations",
     replies: "réponses",
     buy: "Acheter",
     step: "étape",
-    replayed: "rejoué à partir d'une vraie transaction",
+    replayed: "exemple d'achat, étape par étape",
     gallery: "Voir la galerie d'animations",
   },
 
@@ -175,13 +175,13 @@ export const fr: Copy = {
         links: [
           { label: "Catalogue pour agents", href: "/api/agent/catalog" },
           { label: "État du service", href: "/api/health" },
-          { label: "Code source", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Code source", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Réseaux",
         links: [
-          { label: "Mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "Mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const fr: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Cette page n'existe pas",
+      body: "Le lien est peut-être ancien, ou la page a été déplacée.",
+      home: "Aller à l'accueil",
+    },
     common: {
       loading: "Chargement…",
       loadMore: "Afficher plus",
@@ -241,6 +246,7 @@ export const fr: Copy = {
       title: "Marketplace",
       sub: "Des produits numériques de créateurs sur Solana.",
       search: "Rechercher une annonce",
+      noMatch: "Aucune annonce ne correspond à cette recherche.",
       empty: "Rien pour l'instant. Mets en vente le premier article depuis ton tableau de bord et il apparaîtra tout en haut.",
     },
     product: {

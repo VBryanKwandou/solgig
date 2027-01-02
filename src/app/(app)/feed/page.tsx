@@ -3,8 +3,9 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/lib/auth/useAuth";
 import { Reveal, LikeBurst } from "@/components/motion";
-import { shortAddress, formatSol } from "@/lib/utils";
+import { shortAddress, formatSol, getJson } from "@/lib/utils";
 import { useCopy } from "@/lib/i18n";
+import { EmptyState } from "@/components/app/EmptyState";
 
 type Post = {
   id: string;
@@ -23,6 +24,8 @@ type Post = {
   product_price: number | null;
 };
 
+type PostPage = { items?: Post[]; nextCursor?: string | null };
+
 export default function FeedPage() {
   const { user } = useAuth();
   const t = useCopy().pages;
@@ -32,14 +35,16 @@ export default function FeedPage() {
   const [posting, setPosting] = useState(false);
   const [cursor, setCursor] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [offline, setOffline] = useState(false);
 
   const load = useCallback(() => {
-    fetch("/api/posts")
-      .then((r) => r.json())
+    getJson<PostPage>("/api/posts")
       .then((d) => {
         setPosts(d.items ?? []);
         setCursor(d.nextCursor ?? null);
+        setOffline(false);
       })
+      .catch(() => setOffline(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -47,11 +52,12 @@ export default function FeedPage() {
     if (!cursor || loadingMore) return;
     setLoadingMore(true);
     try {
-      const d = await fetch(`/api/posts?cursor=${encodeURIComponent(cursor)}`).then(
-        (r) => r.json(),
-      );
+      const d = await getJson<PostPage>(`/api/posts?cursor=${encodeURIComponent(cursor)}`);
       setPosts((prev) => [...prev, ...(d.items ?? [])]);
       setCursor(d.nextCursor ?? null);
+      setOffline(false);
+    } catch {
+      setOffline(true);
     } finally {
       setLoadingMore(false);
     }
@@ -64,15 +70,21 @@ export default function FeedPage() {
   async function publish() {
     if (!text.trim()) return;
     setPosting(true);
-    const res = await fetch("/api/posts", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ content: text.trim() }),
-    });
-    setPosting(false);
-    if (res.ok) {
-      setText("");
-      load();
+    try {
+      const res = await fetch("/api/posts", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ content: text.trim() }),
+      });
+      if (res.ok) {
+        setText("");
+        load();
+      }
+    } catch {
+      // The text stays in the box, so nothing is lost.
+      setOffline(true);
+    } finally {
+      setPosting(false);
     }
   }
 
@@ -113,11 +125,22 @@ export default function FeedPage() {
 
       <div className="mt-6 space-y-4">
         {loading && <p className="text-sm text-[var(--text-mut)]">{t.feed.loading}</p>}
-        {!loading && posts.length === 0 && (
-          <p className="text-sm text-[var(--text-mut)]">
-            {t.feed.empty}
+        {!loading && offline && posts.length > 0 && (
+          <p role="status" className="text-sm text-[var(--text-mut)]">
+            {t.common.offline}
           </p>
         )}
+        {!loading && posts.length === 0 &&
+          (offline ? (
+            <EmptyState icon="alert" className="mt-2" message={t.common.offline} />
+          ) : (
+            <EmptyState
+              icon="chat"
+              className="mt-2"
+              message={t.feed.empty}
+              actions={[{ href: "/marketplace", label: t.orders.browse }]}
+            />
+          ))}
         {posts.map((p, i) => (
           <Reveal key={p.id} dir="up" delay={Math.min(i * 0.04, 0.3)}>
             <PostCard key={`${p.id}:${viewerId ?? "anon"}:${p.likes_count}`} post={p} canLike={!!user} />
@@ -190,8 +213,12 @@ function PostCard({ post, canLike }: { post: Post; canLike: boolean }) {
     const next = !commentsOpen;
     setCommentsOpen(next);
     if (next && comments.length === 0 && commentCount > 0) {
-      const d = await fetch(`/api/posts/${post.id}/comments`).then((r) => r.json());
-      setComments(d.items ?? []);
+      try {
+        const d = await getJson<{ items?: Comment[] }>(`/api/posts/${post.id}/comments`);
+        setComments(d.items ?? []);
+      } catch {
+        // The list stays empty, so closing and opening again retries.
+      }
     }
   }
 
@@ -210,6 +237,8 @@ function PostCard({ post, canLike }: { post: Post; canLike: boolean }) {
         setCommentCount((c) => c + 1);
         setCommentText("");
       }
+    } catch {
+      // The text stays in the box, so the comment can be sent again.
     } finally {
       setSending(false);
     }

@@ -31,7 +31,7 @@ export const ko: Copy = {
   },
 
   proof: {
-    line: "아래 내용은 모두 지금 두 네트워크에서 실제로 돌아가고 있습니다",
+    line: "아래 내용은 모두 지금 Solana 메인넷에서 실제로 돌아가고 있습니다",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const ko: Copy = {
         body: "구매자가 결제했다고 하면, 서버가 체인에서 트랜잭션을 가져와 서명자, 금액, 잔액 변화를 직접 확인합니다. 서명 하나로 처리되는 주문은 단 하나뿐입니다.",
       },
     ],
-    demo: "직접 실행해 보세요. 이력이 전혀 없는 새 키페어가 상품을 찾고, 결제하고, 내려받습니다. 약 30초, 브라우저도 사람도 필요 없습니다.",
+    demo: "단계는 공개 카탈로그를 그대로 따릅니다. 잔액이 있는 키페어를 가진 에이전트라면 그 응답 하나만으로 실행할 수 있습니다.",
     openCatalog: "실시간 카탈로그 열기",
   },
 
@@ -108,7 +108,7 @@ export const ko: Copy = {
 
   feed: {
     title: "피드 미리 보기",
-    sub: "읽기 전용 미리 보기로, 앱과 같은 카드를 사용합니다.",
+    sub: "예시 게시물로, 앱과 같은 카드로 보여 줍니다.",
     buy: "구매",
     posts: [
       {
@@ -149,12 +149,12 @@ export const ko: Copy = {
   },
 
   landing: {
-    figures: ["판매마다 받는 몫", "상품 등록까지", "정산 시간 중앙값", "온체인에서 확정"],
+    figures: ["판매마다 받는 몫", "상품 등록까지", "Solana의 일반적인 확정 시간", "온체인에서 확정"],
     chargebacks: " 지불 거절",
     replies: "개의 답글",
     buy: "구매",
     step: "단계",
-    replayed: "실제 트랜잭션을 재생한 화면",
+    replayed: "구매 흐름 실행 예시",
     gallery: "모션 갤러리 보기",
   },
 
@@ -175,13 +175,13 @@ export const ko: Copy = {
         links: [
           { label: "에이전트 카탈로그", href: "/api/agent/catalog" },
           { label: "상태", href: "/api/health" },
-          { label: "소스 코드", href: "https://github.com/bryankwandou/solgig" },
+          { label: "소스 코드", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "네트워크",
         links: [
-          { label: "mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const ko: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "이 페이지는 없습니다",
+      body: "링크가 오래되었거나 페이지가 옮겨졌을 수 있습니다.",
+      home: "홈으로 가기",
+    },
     common: {
       loading: "불러오는 중…",
       loadMore: "더 보기",
@@ -241,6 +246,7 @@ export const ko: Copy = {
       title: "마켓플레이스",
       sub: "Solana 크리에이터들의 디지털 상품.",
       search: "상품 검색",
+      noMatch: "검색과 일치하는 상품이 없습니다.",
       empty: "아직 아무것도 없습니다. 대시보드에서 첫 상품을 등록하면 맨 위에 표시됩니다.",
     },
     product: {

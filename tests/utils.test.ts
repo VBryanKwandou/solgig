@@ -1,5 +1,14 @@
-import { describe, it, expect } from "vitest";
-import { slugify, formatSol, shortAddress, solToLamports } from "../src/lib/utils";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import {
+  slugify,
+  formatSol,
+  shortAddress,
+  solToLamports,
+  isHttpUrl,
+  getJson,
+  isStatus,
+  HttpError,
+} from "../src/lib/utils";
 
 describe("slugify", () => {
   it("produces url-safe slugs with a unique suffix", () => {
@@ -51,8 +60,6 @@ describe("shortAddress", () => {
   });
 });
 
-import { isHttpUrl } from "../src/lib/utils";
-
 describe("isHttpUrl", () => {
   it("accepts http and https links", () => {
     expect(isHttpUrl("https://example.com/file.zip")).toBe(true);
@@ -62,5 +69,37 @@ describe("isHttpUrl", () => {
     expect(isHttpUrl("javascript:alert(document.cookie)")).toBe(false);
     expect(isHttpUrl("data:text/html,<script>alert(1)</script>")).toBe(false);
     expect(isHttpUrl("not a url")).toBe(false);
+  });
+});
+
+describe("getJson", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const answer = (body: string, status: number) =>
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(body, { status })));
+
+  it("returns the parsed body on a 2xx", async () => {
+    answer('{"items":[1,2]}', 200);
+    await expect(getJson<{ items: number[] }>("/api/x")).resolves.toEqual({ items: [1, 2] });
+  });
+
+  it("throws an HttpError that keeps the status, so a 404 can mean not found", async () => {
+    answer('{"error":{"code":"not_found"}}', 404);
+    const err = await getJson("/api/x").catch((e) => e);
+    expect(err).toBeInstanceOf(HttpError);
+    expect(isStatus(err, 404)).toBe(true);
+    expect(isStatus(err, 500)).toBe(false);
+  });
+
+  it("throws on a 2xx body that is not JSON instead of reading it as empty", async () => {
+    answer("<html>oops</html>", 200);
+    const err = await getJson("/api/x").catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(isStatus(err, 404)).toBe(false);
+  });
+
+  it("throws when the network itself fails", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new TypeError("Failed to fetch"))));
+    await expect(getJson("/api/x")).rejects.toThrow("Failed to fetch");
   });
 });

@@ -45,8 +45,8 @@ export function Nav() {
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-3">
-          <LocaleSwitch />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LocaleSwitch className="hidden sm:inline-flex" />
           <ThemeToggle />
           <Link
             href="/marketplace"
@@ -57,7 +57,7 @@ export function Nav() {
           <MagneticButton
             onClick={() => router.push("/dashboard/new")}
             background="var(--brand-grad)"
-            className="rounded-full px-4 py-2 text-sm font-medium text-[var(--on-brand)]"
+            className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-[var(--on-brand)]"
           >
             {copy.nav.cta}
           </MagneticButton>

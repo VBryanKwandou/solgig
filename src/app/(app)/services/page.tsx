@@ -5,8 +5,9 @@ import { useWallet, useConnection } from "@solana/wallet-adapter-react";
 import { buildPaymentTx } from "@/lib/solana/paymentTx";
 import { useAuth } from "@/lib/auth/useAuth";
 import { Stagger, StaggerItem, HoverTilt } from "@/components/motion";
-import { formatSol, shortAddress } from "@/lib/utils";
+import { formatSol, getJson, shortAddress } from "@/lib/utils";
 import { useCopy } from "@/lib/i18n";
+import { EmptyState } from "@/components/app/EmptyState";
 
 type Service = {
   id: string;
@@ -28,11 +29,12 @@ export default function ServicesPage() {
   const t = useCopy().pages;
   const [items, setItems] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetch("/api/services")
-      .then((r) => r.json())
+    getJson<{ items?: Service[] }>("/api/services")
       .then((d) => setItems(d.items ?? []))
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -44,10 +46,16 @@ export default function ServicesPage() {
       </p>
 
       {loading && <p className="mt-8 text-sm text-[var(--text-mut)]">{t.common.loading}</p>}
-      {!loading && items.length === 0 && (
-        <p className="mt-8 text-sm text-[var(--text-mut)]">
-          {t.services.empty}
-        </p>
+      {!loading && failed && <EmptyState icon="alert" message={t.common.offline} />}
+      {!loading && !failed && items.length === 0 && (
+        <EmptyState
+          icon="calendar"
+          message={t.services.empty}
+          actions={[
+            { href: "/dashboard/new", label: t.dashboard.newListing, primary: true },
+            { href: "/marketplace", label: t.orders.browse },
+          ]}
+        />
       )}
 
       <Stagger key={items.length} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

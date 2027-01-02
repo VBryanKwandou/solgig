@@ -31,7 +31,7 @@ export const tr: Copy = {
   },
 
   proof: {
-    line: "Aşağıdaki her şey şu anda iki ağda da çalışıyor",
+    line: "Aşağıdaki her şey şu anda Solana ana ağında çalışıyor",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const tr: Copy = {
         body: "Alıcı ödeme yaptığını söylediğinde sunucu işlemi zincirden kendisi çeker; imzalayanı, tutarları ve bakiye değişikliklerini kontrol eder. Bir imza yalnızca bir siparişi, yalnızca bir kez onaylar.",
       },
     ],
-    demo: "Kendin dene: geçmişi olmayan yeni bir anahtar çifti bir ürün bulur, parasını öder ve indirir. Yaklaşık otuz saniye, tarayıcı yok, insan yok.",
+    demo: "Adımlar herkese açık kataloğu izler. Bakiyeli bir anahtar çiftine sahip her ajan, bu tek yanıttan yola çıkarak onları çalıştırabilir.",
     openCatalog: "Canlı kataloğu aç",
   },
 
@@ -108,7 +108,7 @@ export const tr: Copy = {
 
   feed: {
     title: "Akışa bir bakış",
-    sub: "Salt okunur önizleme, uygulamanın kullandığı kartın aynısıyla hazırlandı.",
+    sub: "Örnek gönderiler, uygulamanın kullandığı kartın aynısıyla gösteriliyor.",
     buy: "Satın al",
     posts: [
       {
@@ -149,12 +149,12 @@ export const tr: Copy = {
   },
 
   landing: {
-    figures: ["Her satıştan sende kalan", "Bir ilanı yayınlamak için", "Ortanca ödeme süresi", "Zincir üzerinde ve kesin"],
+    figures: ["Her satıştan sende kalan", "Bir ilanı yayınlamak için", "Solana'da olağan onay süresi", "Zincir üzerinde ve kesin"],
     chargebacks: " ters ibraz",
     replies: "yanıt",
     buy: "Satın al",
     step: "adım",
-    replayed: "gerçek bir işleminden yeniden oynatıldı",
+    replayed: "satın alma akışına örnek bir çalıştırma",
     gallery: "Animasyon galerisine bak",
   },
 
@@ -175,13 +175,13 @@ export const tr: Copy = {
         links: [
           { label: "Ajan kataloğu", href: "/api/agent/catalog" },
           { label: "Sistem durumu", href: "/api/health" },
-          { label: "Kaynak kod", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Kaynak kod", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Ağlar",
         links: [
-          { label: "Mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "Mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const tr: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Bu sayfa yok",
+      body: "Bağlantı eski olabilir ya da sayfa taşınmış olabilir.",
+      home: "Ana sayfaya git",
+    },
     common: {
       loading: "Yükleniyor…",
       loadMore: "Daha fazla yükle",
@@ -241,6 +246,7 @@ export const tr: Copy = {
       title: "Pazar yeri",
       sub: "Solana'daki üreticilerden dijital ürünler.",
       search: "İlanlarda ara",
+      noMatch: "Bu aramayla eşleşen ilan yok.",
       empty: "Burada henüz bir şey yok. İlk ürünü panelinden listele, en üstte görünsün.",
     },
     product: {

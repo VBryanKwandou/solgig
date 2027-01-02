@@ -31,7 +31,7 @@ export const vi: Copy = {
   },
 
   proof: {
-    line: "Mọi điều nêu dưới đây đều đang chạy ngay lúc này, trên cả hai mạng",
+    line: "Mọi điều nêu dưới đây đều đang chạy ngay lúc này trên mainnet của Solana",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const vi: Copy = {
         body: "Khi người mua nói đã trả tiền, máy chủ lấy giao dịch từ chuỗi và tự kiểm tra người ký, số tiền và biến động số dư. Mỗi chữ ký chỉ xác nhận được đúng một đơn hàng, mãi mãi.",
       },
     ],
-    demo: "Tự chạy thử: một keypair mới tinh, không có lịch sử, tìm thấy một sản phẩm, trả tiền và tải về. Khoảng ba mươi giây, không trình duyệt, không có người.",
+    demo: "Các bước đi theo danh mục công khai. Bất kỳ tác tử nào có keypair còn số dư đều có thể chạy chúng chỉ từ một phản hồi đó.",
     openCatalog: "Mở danh mục đang chạy",
   },
 
@@ -108,7 +108,7 @@ export const vi: Copy = {
 
   feed: {
     title: "Xem qua bảng tin",
-    sub: "Bản xem trước chỉ đọc, dùng cùng loại thẻ với ứng dụng.",
+    sub: "Bài đăng mẫu, hiển thị bằng cùng loại thẻ với ứng dụng.",
     buy: "Mua",
     posts: [
       {
@@ -149,12 +149,12 @@ export const vi: Copy = {
   },
 
   landing: {
-    figures: ["Bạn giữ lại mỗi lần bán", "Để đăng một sản phẩm", "Thời gian nhận tiền trung vị", "Trên chuỗi và không đảo ngược"],
+    figures: ["Bạn giữ lại mỗi lần bán", "Để đăng một sản phẩm", "Thời gian xác nhận thông thường trên Solana", "Trên chuỗi và không đảo ngược"],
     chargebacks: " hoàn tiền cưỡng chế",
     replies: "phản hồi",
     buy: "Mua",
     step: "bước",
-    replayed: "phát lại từ một giao dịch thật",
+    replayed: "ví dụ về một lượt mua, từng bước",
     gallery: "Xem bộ sưu tập hiệu ứng",
   },
 
@@ -175,13 +175,13 @@ export const vi: Copy = {
         links: [
           { label: "Danh mục cho tác tử", href: "/api/agent/catalog" },
           { label: "Tình trạng hệ thống", href: "/api/health" },
-          { label: "Mã nguồn", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Mã nguồn", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Mạng",
         links: [
-          { label: "mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const vi: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Trang này không tồn tại",
+      body: "Liên kết có thể đã cũ, hoặc trang đã được chuyển đi.",
+      home: "Về trang chủ",
+    },
     common: {
       loading: "Đang tải…",
       loadMore: "Tải thêm",
@@ -241,6 +246,7 @@ export const vi: Copy = {
       title: "Chợ",
       sub: "Hàng số từ các nhà sáng tạo trên Solana.",
       search: "Tìm sản phẩm",
+      noMatch: "Không có sản phẩm nào khớp với tìm kiếm đó.",
       empty: "Chưa có gì ở đây. Đăng sản phẩm đầu tiên từ bảng điều khiển và nó sẽ nằm trên cùng.",
     },
     product: {

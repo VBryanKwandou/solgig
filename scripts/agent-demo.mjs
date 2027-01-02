@@ -24,7 +24,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const SITE = process.argv[2] ?? "https://solgig.vercel.app";
+// solgig.vercel.app runs on mainnet, so this devnet demo targets the test copy.
+const SITE = process.argv[2] ?? "https://solgigdevnet.vercel.app";
 const RPC = "https://api.devnet.solana.com";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -65,6 +66,13 @@ async function api(path, opts = {}) {
 
 // 1. Read the catalog and pick the cheapest thing it can actually receive.
 const catalog = await api("/api/agent/catalog");
+// The agent pays over the devnet RPC above. Stop before funding anything if
+// the site settles on another network, because its server would never find
+// the payment.
+if (catalog.network !== "devnet") {
+  console.error(`Refusing to run: ${SITE} settles on "${catalog.network}", demo is devnet-only.`);
+  process.exit(1);
+}
 const product = catalog.products
   .filter((p) => p.deliverable_file && p.price_lamports > 0)
   .sort((a, b) => a.price_lamports - b.price_lamports)[0];

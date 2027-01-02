@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth/useAuth";
 import { CounterUp } from "@/components/motion";
-import { formatSol, lamportsToSol } from "@/lib/utils";
+import { formatSol, getJson, isStatus, lamportsToSol } from "@/lib/utils";
 import { useCopy } from "@/lib/i18n";
 import { AffiliatePanel } from "@/components/app/AffiliatePanel";
 
@@ -44,15 +44,23 @@ export default function DashboardPage() {
   const t = useCopy().pages;
   const [data, setData] = useState<Dash | null>(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!user) {
       setLoading(false);
       return;
     }
-    fetch("/api/dashboard")
-      .then((r) => r.json())
-      .then((d) => setData(d.error ? null : d))
+    getJson<Dash>("/api/dashboard")
+      .then((d) => {
+        setData(d);
+        setFailed(false);
+      })
+      .catch((e) => {
+        setData(null);
+        // A 401 means the session ended, which is not a connection problem.
+        setFailed(!isStatus(e, 401));
+      })
       .finally(() => setLoading(false));
   }, [user]);
 
@@ -83,6 +91,12 @@ export default function DashboardPage() {
           {t.dashboard.newListing}
         </Link>
       </div>
+
+      {failed && (
+        <p role="status" className="mt-4 text-sm text-[var(--text-mut)]">
+          {t.common.offline}
+        </p>
+      )}
 
       <div className="mt-6 grid grid-cols-3 gap-4">
         <Metric label={t.dashboard.earned} value={<><CounterUp to={earned} decimals={2} /> SOL</>} />

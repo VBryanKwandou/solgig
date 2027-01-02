@@ -39,6 +39,31 @@ export function formatSol(lamports: number) {
   return `${parseFloat(sol.toFixed(4))} SOL`;
 }
 
+/** The server answered, but with a status outside 200-299. */
+export class HttpError extends Error {
+  status: number;
+  constructor(status: number) {
+    super(`HTTP ${status}`);
+    this.status = status;
+  }
+}
+
+/** True when `e` is an HttpError with this status, e.g. a 404 for "not found". */
+export function isStatus(e: unknown, status: number) {
+  return e instanceof HttpError && e.status === status;
+}
+
+/**
+ * GET a JSON endpoint. Throws HttpError on a failed status, and a plain error
+ * when the network fails or the body is not JSON, so a page can tell
+ * "nothing here yet" apart from "the request broke".
+ */
+export async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) throw new HttpError(res.status);
+  return (await res.json()) as T;
+}
+
 /**
  * True only for absolute http(s) URLs. `z.string().url()` also accepts
  * `javascript:` and `data:`, which become script when a stored link is

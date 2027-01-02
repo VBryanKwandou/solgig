@@ -14,7 +14,9 @@ import {
 
 export default function LandingPage() {
   return (
-    <main>
+    // clip, not hidden: sideways reveal offsets must not widen the page on phones,
+    // and a clip keeps the fixed nav and sticky children working.
+    <main className="overflow-x-clip">
       <ScrollProgress />
       <Nav />
       <Hero />

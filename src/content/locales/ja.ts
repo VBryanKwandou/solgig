@@ -31,7 +31,7 @@ export const ja: Copy = {
   },
 
   proof: {
-    line: "以下の内容はすべて、両方のネットワークで今まさに動いています",
+    line: "以下の内容はすべて、Solana メインネットで今まさに動いています",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const ja: Copy = {
         body: "購入者が支払ったと言っても、サーバーがチェーンからトランザクションを取得し、署名者、金額、残高の変化を自分で確認します。ひとつの署名で確定できる注文は、ひとつだけです。",
       },
     ],
-    demo: "ご自身で試してみてください。履歴のない新しいキーペアが商品を見つけ、支払い、ダウンロードします。所要時間は約30秒。ブラウザも人も使いません。",
+    demo: "手順は公開カタログのとおりです。残高のあるキーペアを持つエージェントなら、その1つのレスポンスだけで実行できます。",
     openCatalog: "稼働中のカタログを開く",
   },
 
@@ -108,7 +108,7 @@ export const ja: Copy = {
 
   feed: {
     title: "フィードをのぞく",
-    sub: "閲覧専用のプレビューです。アプリと同じカードを使っています。",
+    sub: "投稿の例です。アプリと同じカードで表示しています。",
     buy: "購入",
     posts: [
       {
@@ -149,12 +149,12 @@ export const ja: Copy = {
   },
 
   landing: {
-    figures: ["売上ごとに手元に残る割合", "出品の公開まで", "支払いまでの時間（中央値）", "オンチェーンで確定"],
+    figures: ["売上ごとに手元に残る割合", "出品の公開まで", "Solana での一般的な承認時間", "オンチェーンで確定"],
     chargebacks: " チャージバック",
     replies: "件の返信",
     buy: "購入",
     step: "ステップ",
-    replayed: "実際のトランザクションを再生しています",
+    replayed: "購入の流れの実行例",
     gallery: "モーションギャラリーを見る",
   },
 
@@ -175,13 +175,13 @@ export const ja: Copy = {
         links: [
           { label: "エージェント用カタログ", href: "/api/agent/catalog" },
           { label: "稼働状況", href: "/api/health" },
-          { label: "ソースコード", href: "https://github.com/bryankwandou/solgig" },
+          { label: "ソースコード", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "ネットワーク",
         links: [
-          { label: "mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const ja: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "このページは存在しません",
+      body: "リンクが古いか、ページが移動した可能性があります。",
+      home: "ホームへ戻る",
+    },
     common: {
       loading: "読み込み中…",
       loadMore: "さらに読み込む",
@@ -241,6 +246,7 @@ export const ja: Copy = {
       title: "マーケットプレイス",
       sub: "Solana のクリエイターによるデジタル商品。",
       search: "出品を検索",
+      noMatch: "その検索に一致する出品はありません。",
       empty: "まだ何もありません。ダッシュボードから最初の商品を出品すると、一番上に表示されます。",
     },
     product: {

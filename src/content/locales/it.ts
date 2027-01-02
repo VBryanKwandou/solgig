@@ -31,7 +31,7 @@ export const it: Copy = {
   },
 
   proof: {
-    line: "Tutto quello che trovi qui sotto è in funzione adesso, su entrambe le reti",
+    line: "Tutto quello che trovi qui sotto è in funzione adesso sulla mainnet di Solana",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const it: Copy = {
         body: "Quando un acquirente dice di aver pagato, il server recupera la transazione dalla blockchain e controlla da sé il firmatario, gli importi e le variazioni di saldo. Ogni firma sblocca un solo ordine, una volta sola.",
       },
     ],
-    demo: "Provalo tu stesso: una coppia di chiavi nuova, senza storico, trova un prodotto, lo paga e lo scarica. Circa trenta secondi, senza browser e senza persone.",
+    demo: "I passaggi seguono il catalogo pubblico. Qualsiasi agente con una coppia di chiavi con fondi può eseguirli partendo da quella sola risposta.",
     openCatalog: "Apri il catalogo dal vivo",
   },
 
@@ -108,7 +108,7 @@ export const it: Copy = {
 
   feed: {
     title: "Uno sguardo al feed",
-    sub: "Anteprima in sola lettura, con la stessa scheda usata nell'app.",
+    sub: "Post di esempio, mostrati con la stessa scheda usata nell'app.",
     buy: "Compra",
     posts: [
       {
@@ -149,12 +149,12 @@ export const it: Copy = {
   },
 
   landing: {
-    figures: ["Quanto tieni su ogni vendita", "Per pubblicare un annuncio", "Tempo mediano di pagamento", "On-chain e definitivo"],
+    figures: ["Quanto tieni su ogni vendita", "Per pubblicare un annuncio", "Conferma tipica su Solana", "On-chain e definitivo"],
     chargebacks: " chargeback",
     replies: "risposte",
     buy: "Compra",
     step: "passaggio",
-    replayed: "riprodotto da una vera transazione",
+    replayed: "esempio di un acquisto, passo per passo",
     gallery: "Guarda la galleria delle animazioni",
   },
 
@@ -175,13 +175,13 @@ export const it: Copy = {
         links: [
           { label: "Catalogo per agenti", href: "/api/agent/catalog" },
           { label: "Stato del servizio", href: "/api/health" },
-          { label: "Codice sorgente", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Codice sorgente", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Reti",
         links: [
-          { label: "Mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "Mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const it: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Questa pagina non esiste",
+      body: "Il link potrebbe essere vecchio, oppure la pagina è stata spostata.",
+      home: "Vai alla home",
+    },
     common: {
       loading: "Caricamento…",
       loadMore: "Carica altro",
@@ -241,6 +246,7 @@ export const it: Copy = {
       title: "Marketplace",
       sub: "Prodotti digitali di creator su Solana.",
       search: "Cerca tra gli annunci",
+      noMatch: "Nessun annuncio corrisponde a questa ricerca.",
       empty: "Ancora niente qui. Pubblica il primo articolo dalla tua dashboard e comparirà in cima.",
     },
     product: {

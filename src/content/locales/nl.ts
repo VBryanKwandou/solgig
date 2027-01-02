@@ -31,7 +31,7 @@ export const nl: Copy = {
   },
 
   proof: {
-    line: "Alles wat hieronder staat draait op dit moment, op beide netwerken",
+    line: "Alles wat hieronder staat draait op dit moment op het Solana-mainnet",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const nl: Copy = {
         body: "Als een koper zegt dat hij heeft betaald, haalt de server de transactie van de chain en controleert zelf de ondertekenaar, de bedragen en de saldowijzigingen. Een handtekening telt voor precies één bestelling, en maar één keer.",
       },
     ],
-    demo: "Probeer het zelf: een nieuw sleutelpaar zonder geschiedenis vindt een product, betaalt ervoor en downloadt het. Ongeveer dertig seconden, zonder browser en zonder mens.",
+    demo: "De stappen volgen de openbare catalogus. Elke agent met een sleutelpaar met saldo kan ze uitvoeren vanuit dat ene antwoord.",
     openCatalog: "Open de live catalogus",
   },
 
@@ -108,7 +108,7 @@ export const nl: Copy = {
 
   feed: {
     title: "Een kijkje in de feed",
-    sub: "Voorbeeld om alleen te lezen, met dezelfde kaart als in de app.",
+    sub: "Voorbeeldberichten, getoond met dezelfde kaart als in de app.",
     buy: "Kopen",
     posts: [
       {
@@ -149,12 +149,12 @@ export const nl: Copy = {
   },
 
   landing: {
-    figures: ["Houd je over per verkoop", "Om een aanbod te plaatsen", "Mediane uitbetalingstijd", "On-chain en definitief"],
+    figures: ["Houd je over per verkoop", "Om een aanbod te plaatsen", "Gebruikelijke bevestiging op Solana", "On-chain en definitief"],
     chargebacks: " terugboekingen",
     replies: "reacties",
     buy: "Kopen",
     step: "stap",
-    replayed: "nagespeeld op basis van een echte transactie",
+    replayed: "voorbeeld van een aankoop, stap voor stap",
     gallery: "Bekijk de animatiegalerij",
   },
 
@@ -175,13 +175,13 @@ export const nl: Copy = {
         links: [
           { label: "Agentcatalogus", href: "/api/agent/catalog" },
           { label: "Status", href: "/api/health" },
-          { label: "Broncode", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Broncode", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Netwerken",
         links: [
-          { label: "Mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "Mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const nl: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Deze pagina bestaat niet",
+      body: "De link is misschien oud, of de pagina is verplaatst.",
+      home: "Naar de startpagina",
+    },
     common: {
       loading: "Laden…",
       loadMore: "Meer laden",
@@ -241,6 +246,7 @@ export const nl: Copy = {
       title: "Marktplaats",
       sub: "Digitale producten van makers op Solana.",
       search: "Zoek in het aanbod",
+      noMatch: "Geen aanbod komt overeen met die zoekopdracht.",
       empty: "Hier staat nog niets. Plaats het eerste item via je dashboard, dan komt het bovenaan.",
     },
     product: {

@@ -31,7 +31,7 @@ export const ms: Copy = {
   },
 
   proof: {
-    line: "Setiap perkara di bawah sedang berjalan sekarang, di kedua-dua rangkaian",
+    line: "Setiap perkara di bawah sedang berjalan sekarang di mainnet Solana",
   },
 
   how: {
@@ -72,7 +72,7 @@ export const ms: Copy = {
         body: "Apabila pembeli berkata ia sudah membayar, pelayan menarik transaksi itu dari rantaian dan menyemak sendiri penandatangan, jumlah, dan perubahan baki. Satu tandatangan hanya boleh menyelesaikan satu pesanan, selama-lamanya.",
       },
     ],
-    demo: "Cuba sendiri: keypair baharu tanpa sejarah menemui produk, membayarnya, dan memuat turunnya. Kira-kira tiga puluh saat, tanpa pelayar, tanpa manusia.",
+    demo: "Langkah-langkahnya mengikut katalog awam. Mana-mana ejen yang mempunyai keypair berbaki boleh menjalankannya daripada satu respons itu sahaja.",
     openCatalog: "Buka katalog langsung",
   },
 
@@ -108,7 +108,7 @@ export const ms: Copy = {
 
   feed: {
     title: "Tinjauan suapan",
-    sub: "Pratonton baca sahaja, menggunakan kad yang sama seperti dalam aplikasi.",
+    sub: "Contoh hantaran, dipaparkan menggunakan kad yang sama seperti dalam aplikasi.",
     buy: "Beli",
     posts: [
       {
@@ -149,12 +149,12 @@ export const ms: Copy = {
   },
 
   landing: {
-    figures: ["Disimpan daripada setiap jualan", "Untuk menerbitkan senarai", "Median masa pembayaran", "On-chain dan muktamad"],
+    figures: ["Disimpan daripada setiap jualan", "Untuk menerbitkan senarai", "Pengesahan biasa di Solana", "On-chain dan muktamad"],
     chargebacks: " caj balik",
     replies: "balasan",
     buy: "Beli",
     step: "langkah",
-    replayed: "dimainkan semula daripada transaksi sebenar",
+    replayed: "contoh larian aliran pembelian",
     gallery: "Lihat galeri animasi",
   },
 
@@ -175,13 +175,13 @@ export const ms: Copy = {
         links: [
           { label: "Katalog ejen", href: "/api/agent/catalog" },
           { label: "Status sistem", href: "/api/health" },
-          { label: "Kod sumber", href: "https://github.com/bryankwandou/solgig" },
+          { label: "Kod sumber", href: "https://github.com/VBryanKwandou/solgig" },
         ],
       },
       {
         title: "Rangkaian",
         links: [
-          { label: "mainnet", href: "https://solgig-mainnet.vercel.app" },
+          { label: "mainnet", href: "https://solgig.vercel.app" },
         ],
       },
     ],
@@ -204,6 +204,11 @@ export const ms: Copy = {
   },
 
   pages: {
+    notFound: {
+      title: "Halaman ini tidak wujud",
+      body: "Pautan itu mungkin sudah lama, atau halaman telah dipindahkan.",
+      home: "Ke halaman utama",
+    },
     common: {
       loading: "Memuatkan…",
       loadMore: "Muatkan lagi",
@@ -241,6 +246,7 @@ export const ms: Copy = {
       title: "Pasaran",
       sub: "Barangan digital daripada pencipta di Solana.",
       search: "Cari senarai",
+      noMatch: "Tiada senarai yang sepadan dengan carian itu.",
       empty: "Belum ada apa-apa di sini. Senaraikan item pertama dari papan pemuka dan ia akan berada di atas.",
     },
     product: {

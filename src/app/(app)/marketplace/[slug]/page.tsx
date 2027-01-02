@@ -5,11 +5,12 @@ import { useParams } from "next/navigation";
 import { useWallet, useConnection } from "@solana/wallet-adapter-react";
 import { buildPaymentTx } from "@/lib/solana/paymentTx";
 import { useAuth } from "@/lib/auth/useAuth";
-import { formatSol, shortAddress } from "@/lib/utils";
+import { formatSol, getJson, isStatus, shortAddress } from "@/lib/utils";
 import { ProgressRing } from "@/components/motion";
 import Link from "next/link";
 import { useCopy, useLocale } from "@/lib/i18n";
 import { affiliateCopy } from "@/content/affiliate";
+import { EmptyState } from "@/components/app/EmptyState";
 
 type Product = {
   id: string;
@@ -59,23 +60,37 @@ export default function ProductPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/products/${slug}`)
-      .then((r) => r.json())
+    getJson<{ product?: Product; reviews?: Review[] }>(`/api/products/${slug}`)
       .then((d) => {
         setProduct(d.product ?? null);
         setReviews(d.reviews ?? []);
       })
+      // A 404 is a real "not found"; anything else is a failed request.
+      .catch((e) => setFailed(!isStatus(e, 404)))
       .finally(() => setLoading(false));
   }, [slug]);
 
   if (loading) return <p className="text-sm text-[var(--text-mut)]">{t.common.loading}</p>;
+  if (failed)
+    return (
+      <EmptyState
+        icon="alert"
+        className="mt-2"
+        message={t.common.offline}
+        actions={[{ href: "/marketplace", label: t.orders.browse }]}
+      />
+    );
   if (!product)
     return (
-      <p className="text-sm text-[var(--text-mut)]">
-        {t.product.notFound}
-      </p>
+      <EmptyState
+        icon="compass"
+        className="mt-2"
+        message={t.product.notFound}
+        actions={[{ href: "/marketplace", label: t.orders.browse, primary: true }]}
+      />
     );
 
   return (

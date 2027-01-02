@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAuth } from "@/lib/auth/useAuth";
-import { formatSol, shortAddress } from "@/lib/utils";
+import { formatSol, getJson, isStatus, shortAddress } from "@/lib/utils";
 import { Reveal, Stagger, StaggerItem, HoverTilt } from "@/components/motion";
 import { useCopy } from "@/lib/i18n";
+import { EmptyState } from "@/components/app/EmptyState";
 
 type Profile = {
   id: string;
@@ -49,6 +50,14 @@ type ProfilePost = {
   comments_count: number;
   created_at: string;
 };
+type ProfileResponse = {
+  profile?: Profile;
+  products?: ProfileProduct[];
+  services?: ProfileService[];
+  posts?: ProfilePost[];
+  isFollowing?: boolean;
+  isSelf?: boolean;
+};
 
 export default function ProfilePage() {
   const { handle } = useParams<{ handle: string }>();
@@ -61,10 +70,10 @@ export default function ProfilePage() {
   const [isFollowing, setIsFollowing] = useState(false);
   const [isSelf, setIsSelf] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/users/${handle}`)
-      .then((r) => r.json())
+    getJson<ProfileResponse>(`/api/users/${handle}`)
       .then((d) => {
         setProfile(d.profile ?? null);
         setProducts(d.products ?? []);
@@ -73,6 +82,8 @@ export default function ProfilePage() {
         setIsFollowing(!!d.isFollowing);
         setIsSelf(!!d.isSelf);
       })
+      // A 404 is a real "not found"; anything else is a failed request.
+      .catch((e) => setFailed(!isStatus(e, 404)))
       .finally(() => setLoading(false));
   }, [handle]);
 
@@ -87,11 +98,23 @@ export default function ProfilePage() {
   }
 
   if (loading) return <p className="text-sm text-[var(--text-mut)]">{t.common.loading}</p>;
+  if (failed)
+    return (
+      <EmptyState
+        icon="alert"
+        className="mt-2"
+        message={t.common.offline}
+        actions={[{ href: "/marketplace", label: t.orders.browse }]}
+      />
+    );
   if (!profile)
     return (
-      <p className="text-sm text-[var(--text-mut)]">
-        {t.profile.notFound}
-      </p>
+      <EmptyState
+        icon="compass"
+        className="mt-2"
+        message={t.profile.notFound}
+        actions={[{ href: "/marketplace", label: t.orders.browse, primary: true }]}
+      />
     );
 
   const name =
